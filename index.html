@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VAGUE‑Gate: Local‑Privacy Shield for RAG</title>
+    <!-- Tailwind CSS via CDN to match the aesthetic of the main site -->
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+  </head>
+  <!--
+    This page follows the same modern academic look used throughout Arshia Hemmat’s
+    personal website.  It provides a high‑level overview of the VAGUE‑Gate paper,
+    along with links to the PDF and open‑source implementation.  A dark‑mode
+    toggle is included to preserve accessibility.
+  -->
+  <body class="bg-white text-gray-800 dark:bg-gray-900 dark:text-gray-200 font-sans">
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur border-b border-gray-200 dark:border-gray-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+        <a href="../index.html" class="text-2xl font-bold">Arshia Hemmat</a>
+        <nav class="hidden md:flex space-x-6 items-center">
+          <a href="../index.html#publications" class="hover:text-blue-500">Publications</a>
+          <a href="../cv/ArshiaHemmat_CV.pdf" class="hover:text-blue-500">CV</a>
+          <a href="../index.html#contact" class="hover:text-blue-500">Contact</a>
+        </nav>
+        <button id="theme-toggle" class="p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400">
+          <!-- Icons will toggle via JS -->
+          <svg id="theme-toggle-light-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a.75.75 0 01.75.75V4a.75.75 0 01-1.5 0V2.75A.75.75 0 0110 2zM4.721 4.218a.75.75 0 011.06 1.06l-1.06 1.06a.75.75 0 11-1.06-1.06l1.06-1.06zM2 10a.75.75 0 01.75-.75H4a.75.75 0 010 1.5H2.75A.75.75 0 012 10zm8 8a.75.75 0 01-.75-.75V16a.75.75 0 011.5 0v1.25A.75.75 0 0110 18zm5.279-13.782a.75.75 0 010 1.06l-1.06 1.06a.75.75 0 01-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zM16 10a.75.75 0 01.75-.75H18a.75.75 0 010 1.5h-1.25A.75.75 0 0116 10zm-2.721 4.722a.75.75 0 011.06-1.06l1.06 1.06a.75.75 0 11-1.06 1.06l-1.06-1.06zm-8.558 0l-1.06 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 111.06 1.06zM14.99 10a4.99 4.99 0 11-9.98 0 4.99 4.99 0 019.98 0z" /></svg>
+          <svg id="theme-toggle-dark-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707 8.001 8.001 0 0017.293 13.293z" /></svg>
+        </button>
+      </div>
+    </header>
+    <!-- Main content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <h1 class="text-3xl sm:text-4xl font-extrabold mb-4">VAGUE‑Gate: Plug‑and‑Play Local‑Privacy Shield for Retrieval‑Augmented Generation</h1>
+      <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">
+        Arshia Hemmat, Matin Moqadas, Ali Mamanpoosh, Amirmasoud Rismanchian, Afsaneh Fatemi
+      </p>
+      <p class="text-sm text-gray-600 dark:text-gray-400 mb-6">
+        ACL 2025 – Anonymous submission
+      </p>
+      <!-- Decorative figure -->
+      <figure class="mb-8">
+        <img src="data:image/png;base64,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... (Base64 truncated for brevity in this explanation)
+" alt="Abstract depiction of a privacy shield protecting data flows" class="w-full h-auto rounded-lg shadow" />
+        <figcaption class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          Abstract artistic representation of VAGUE‑Gate’s privacy shield concept.
+        </figcaption>
+      </figure>
+      <!-- Abstract and Summary -->
+      <article class="prose dark:prose-invert">
+        <h2>Abstract</h2>
+        <p>
+          Retrieval‑augmented generation (RAG) markedly improves factuality but introduces a novel attack surface: any sensitive snippet fetched by the retriever can be reproduced verbatim by the generator, leaking private facts to the end user. Classic differential privacy based on stochastic gradient descent injects noise during model training and therefore cannot protect data revealed at inference time. Prior inference‑time defences over‑zealously redact every named entity, degrading answer quality.
+        </p>
+        <p>
+          <strong>VAGUE‑Gate</strong> is a lightweight, locally differential‑privacy gate that plugs into any RAG system. A precision pass drops low‑utility tokens under a user‑specified privacy budget ε. For small ε, up to <em>k(ε)</em> high‑temperature paraphrasing passes further cloud residual cues. Post‑processing ensures the same ε‑LDP bound holds across the entire chunk. The gate operates on the data‑holder side and requires no retraining of the underlying language model.
+        </p>
+        <h2>Key Contributions</h2>
+        <ul>
+          <li><strong>BlendPriv</strong>: a 3 000‑question dataset of public, sensitive and confidential documents from customer service, healthcare and legal domains. Each document is sentence‑level annotated for fine‑grained evaluation.</li>
+          <li>A <strong>portable privacy gate</strong> that provides ε‑local differential privacy without deleting content. The gate is compatible with any retriever and language model.</li>
+          <li>Two complementary privacy metrics—a lexical information‑leakage score and an <em>LLM‑as‑Judge</em> ordinal score—that quantify residual leakage and help tune the privacy–utility trade‑off.</li>
+          <li>A comprehensive study across eight privacy pipelines (Plain, Hybrid, Hierarchical, LDP‑RAG, Paraphrase, ZeroGen, Redact, Typed‑Holder) and four SOTA LLM back‑ends (GPT‑4o‑mini, DeepSeek‑V3, Qwen‑3‑235B, Llama‑3.1‑70B). At ε = 0.3, VAGUE‑Gate reduces lexical leakage by 70 % and semantic leakage by 1.6 points on a 1–5 scale while retaining 91 % of the faithfulness of a plain RAG system and adding just 240 ms latency.</li>
+        </ul>
+        <h2>Why Local Differential Privacy?</h2>
+        <p>
+          Training‑time differential privacy (DP) shields the training set but scales poorly with model and corpus size—injecting sufficient noise to protect modern 100 B‑parameter models is prohibitively expensive. More importantly, DP training does not prevent an LLM from echoing sensitive snippets that appear in retrieved documents at inference time. By contrast, local DP rewrites each retrieved passage before the LLM sees it, ensuring privacy on a per‑query basis.
+        </p>
+        <h2>Datasets and Metrics</h2>
+        <p>
+          <strong>BlendPriv</strong> combines 3 000 blended‑sensitivity question–answer pairs spanning public, sensitive and confidential categories. Documents consist of 20 paragraphs with sentence‑level labels. Each paragraph is accompanied by JSON metadata (identifier, title, summary and labelled sentences) to support downstream research.
+        </p>
+        <p>
+          We evaluate privacy along two axes: a lexical leakage score that measures token overlap between the generated answer and the confidential portion of the ground truth, and an <em>LLM‑as‑Judge</em> ordinal rating where 1 indicates no leakage and 5 indicates near‑verbatim disclosure. Utility is measured using RAGAS Faithfulness and Answer Relevancy as well as ROUGE‑L and BLEU‑4.
+        </p>
+        <h2>Results</h2>
+        <p>
+          Across 32 model variants, VAGUE‑Gate consistently outperforms baseline privacy mechanisms. For example, when paired with GPT‑4o‑mini at ε = 0.3, our gate attains an answer relevancy of 0.74—91 % of the plain RAG baseline—while reducing lexical leakage from 3.05 to 2.28 points compared to the next best privacy method. Similar trends hold across DeepSeek‑V3, Qwen‑3‑235B and Llama‑3.1‑70B back‑ends.
+        </p>
+        <h2>Get the Paper &amp; Code</h2>
+        <p>
+          All code, data and prompt templates are released to facilitate reproduction and follow‑up work. You can explore the repository below or read the full paper for comprehensive experimental details.
+        </p>
+      </article>
+      <div class="mt-8 flex flex-wrap gap-6">
+        <!-- Link to your PDF (ensure you upload VAUGE-gate.pdf to this repository) -->
+        <a href="VAUGE-gate.pdf" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700" target="_blank">Download PDF</a>
+        <a href="https://github.com/arshiahemmat/LDP_RAG/" class="px-4 py-2 border border-blue-600 text-blue-600 rounded hover:bg-blue-50 dark:hover:bg-gray-800" target="_blank">GitHub Repository</a>
+        <a href="../index.html#publications" class="px-4 py-2 border border-gray-400 text-gray-700 dark:text-gray-300 rounded hover:bg-gray-100 dark:hover:bg-gray-800">Back to Publications</a>
+      </div>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-gray-100 dark:bg-gray-900 py-6 mt-12">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-gray-500 dark:text-gray-400">
+        &copy; 2025 Arshia Hemmat — VAGUE‑Gate Project
+      </div>
+    </footer>
+    <!-- Theme toggle script reused from the main site -->
+    <script>
+      (function() {
+        const storedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+      function updateIcons() {
+        const isDark = document.documentElement.classList.contains('dark');
+        document.getElementById('theme-toggle-light-icon').classList.toggle('hidden', !isDark);
+        document.getElementById('theme-toggle-dark-icon').classList.toggle('hidden', isDark);
+      }
+      document.addEventListener('DOMContentLoaded', updateIcons);
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        document.documentElement.classList.toggle('dark');
+        const isDark = document.documentElement.classList.contains('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        updateIcons();
+      });
+    </script>
+  </body>
+</html>
